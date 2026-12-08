@@ -1,0 +1,69 @@
+.topbar.premium-topbar{position:relative;overflow:hidden}
+.festive-header-art{position:absolute;right:0;top:0;width:520px;height:168px;pointer-events:none}
+.festive-header-art img{position:absolute;top:0;right:0;width:100%;height:auto;z-index:2!important;filter:drop-shadow(1px 5px 4px #1f302b2b)}
+.festive-ball{box-sizing:border-box;position:absolute;z-index:3;display:block;width:var(--diameter);height:var(--diameter);right:var(--right);top:var(--top);border-radius:50%;box-shadow:0 6px 9px #1c18293d,inset 0 -3px 8px #391d2157}
+.festive-ball::before{content:"";position:absolute;left:calc(50% - 3px);top:-5px;width:6px;height:6px;border-radius:2px;background:linear-gradient(90deg,#8d5423,#ecd092,#947146)}
+.festive-ball::after{content:"";position:absolute;left:calc(50% - .5px);bottom:100%;width:1px;height:var(--top);background:#a7824b}
+.festive-ball-red{--right:128px;--top:77px;--diameter:39px;background:radial-gradient(circle at 34% 27%,#ffb294 1%,#ed625b 16%,#c22f39 45%,#791c27 76%,#84232c 100%)}
+.festive-ball-gold{--right:67px;--top:104px;--diameter:30px;background:radial-gradient(circle at 35% 25%,#fff7c5 0%,#f3ce7b 21%,#d59a42 57%,#926027 84%,#ad743b)}
+.festive-ball-small{--right:206px;--top:54px;--diameter:19px;background:radial-gradient(circle at 33% 28%,#fff2bd 4%,#edc579 23%,#c78d49 61%,#886431 84%,#a4783b)}
+.festive-header-spark{position:absolute;right:176px;top:101px;color:#ae8150;font-size:15px;opacity:.7}
+.holiday-swag{border-color:#7d6751}
+.holiday-swag i{box-shadow:0 0 8px 3px currentColor,0 0 24px 9px #ffa85943}
+.hero .hero-visual::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 82% 14%,#fabb7033 0%,transparent 46%),radial-gradient(ellipse at 106% 48%,#ba546126,transparent 43%)}
+.holiday-snow{mask-image:linear-gradient(90deg,transparent 54%,black 78%)}
+.holiday-snow .festive-flake{width:auto;height:auto;background:none;color:#fff8e8;box-shadow:none;line-height:1;text-shadow:0 0 13px #ffe8ae80}
+.holiday-greeting{position:relative;overflow:hidden;border-top-color:#e3a971;border-bottom-color:#d89064;background:radial-gradient(ellipse at 50% 5%,#9b303e 0%,#681a29 66%,#58131d)}
+@media(max-width:960px){.festive-header-art{width:380px;right:-70px}}
+@media(max-width:650px){.festive-header-art{display:none}}
+.festive-header-art::after{
+  content:"";position:absolute;z-index:4;right:47px;top:21px;
+  width:4px;height:4px;border-radius:50%;background:#ffedb2;
+  box-shadow:0 0 7px 3px #ffc06d,-54px 15px 0 1px #ffebae,-54px 15px 8px 4px #ffca78,-106px -7px 0 1px #fff0b1,-106px -7px 8px 4px #ffbb65,-158px 18px 0 #ffefc5,-158px 18px 8px 4px #ffbd66,-209px -6px 0 #ffefc5,-209px -6px 8px 4px #ffbd66,-251px 9px 0 #ffeeaf,-251px 9px 7px 3px #ffbd66;
+}
+.holiday-greeting{
+  min-height:116px;
+  padding:20px 20px 22px;
+  background:
+    radial-gradient(circle at 15% 23%,#ffd1748e 0 1px,transparent 3px),
+    radial-gradient(circle at 18% 76%,#ffd174a8 0 1px,transparent 4px),
+    radial-gradient(circle at 84% 63%,#ffd174a8 0 1px,transparent 4px),
+    radial-gradient(circle at 88% 23%,#ffd1748e 0 1px,transparent 3px),
+    radial-gradient(ellipse at 50% 21%,#993542 0%,#6e1728 63%,#4f101a 100%);
+  border-top:2px solid #d6a46b;
+}
+.holiday-greeting strong{
+  font:italic 600 clamp(1.75rem,3vw,2.65rem)/1.04 Georgia,serif;
+  letter-spacing:-.025em;
+  color:#fff0cf;
+}
+.holiday-greeting div span{
+  font-size:.75rem;
+  letter-spacing:.075em;
+  margin-top:9px;
+}
+.holiday-greeting .holiday-star{font-size:1.08rem;color:#ffd393}
+.holiday-greeting::before,.holiday-greeting::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:min(28%,400px);
+  pointer-events:none;
+}
+.holiday-greeting::before{left:0;transform:scaleX(-1)}
+.holiday-greeting::after{right:0}
+.holiday-greeting::before{
+  background:
+    radial-gradient(circle at 91% 30%,#ffefad 0 2px,#eea93b54 4px,transparent 9px),
+    radial-gradient(circle at 85% 64%,#ffebac 0 2px,#f7be5b64 3px,transparent 9px),
+    url(christmas-greenery.png) no-repeat right top / auto 125%;
+}
+.holiday-greeting::after{
+  background:
+    radial-gradient(circle at 89% 27%,#fff5ba 0 2px,#f4b95467 3px,transparent 10px),
+    radial-gradient(circle at 82% 55%,#ffebac 0 2px,#f7be5b64 3px,transparent 9px),
+    url(christmas-greenery.png) no-repeat right top / auto 125%;
+}
+@media(max-width:960px){.holiday-greeting::before,.holiday-greeting::after{display:block;opacity:.68;background-size:auto,auto,auto 74%}}
+@media(max-width:600px){.holiday-greeting::before,.holiday-greeting::after{opacity:.38;background-size:auto,auto,auto 47%}.holiday-greeting div span{font-size:.68rem}}
