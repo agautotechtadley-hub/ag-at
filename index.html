@@ -67,17 +67,124 @@ function agOpenBookMyGarage(event){
 }
 </script>
 <!-- V17_BOOKMYGARAGE_DIRECT_FORCE -->
-<style>@keyframes callPulse{0%{filter:hue-rotate(0deg) saturate(1.15) brightness(1.05);transform:scale(1);box-shadow:0 18px 42px rgba(201,153,0,.36),0 0 22px rgba(255,204,0,.34)}20%{filter:hue-rotate(70deg) saturate(1.65) brightness(1.08);transform:scale(1.06);box-shadow:0 18px 42px rgba(34,197,94,.42),0 0 28px rgba(34,197,94,.55)}40%{filter:hue-rotate(145deg) saturate(1.8) brightness(1.08);transform:scale(1);box-shadow:0 18px 42px rgba(59,130,246,.42),0 0 28px rgba(59,130,246,.55)}60%{filter:hue-rotate(235deg) saturate(1.75) brightness(1.08);transform:scale(1.06);box-shadow:0 18px 42px rgba(168,85,247,.42),0 0 28px rgba(168,85,247,.55)}80%{filter:hue-rotate(310deg) saturate(1.85) brightness(1.08);transform:scale(1);box-shadow:0 18px 42px rgba(225,29,72,.42),0 0 28px rgba(225,29,72,.55)}100%{filter:hue-rotate(360deg) saturate(1.15) brightness(1.05);transform:scale(1);box-shadow:0 18px 42px rgba(201,153,0,.36),0 0 22px rgba(255,204,0,.34)}}.phone-chip,.mobile-call{animation:callPulse 4s infinite!important;will-change:filter,transform,box-shadow}.phone-chip:hover,.mobile-call:hover{animation-duration:2s!important}.directions-bubble{position:fixed;right:20px;bottom:95px;max-width:300px;background:#fff;border:3px solid #e11d48;border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:9999;font-size:14px}.directions-bubble strong{color:#e11d48}.directions-bubble .close{float:right;cursor:pointer;font-weight:bold}@media(max-width:768px){.directions-bubble{right:10px;left:10px;bottom:90px;max-width:none}}</style><link href="assets/modern-2026-v2.css?v=4-mot-corners" rel="stylesheet"/></head><body>
+<style>@keyframes callPulse{0%{filter:hue-rotate(0deg) saturate(1.15) brightness(1.05);transform:scale(1);box-shadow:0 18px 42px rgba(201,153,0,.36),0 0 22px rgba(255,204,0,.34)}20%{filter:hue-rotate(70deg) saturate(1.65) brightness(1.08);transform:scale(1.06);box-shadow:0 18px 42px rgba(34,197,94,.42),0 0 28px rgba(34,197,94,.55)}40%{filter:hue-rotate(145deg) saturate(1.8) brightness(1.08);transform:scale(1);box-shadow:0 18px 42px rgba(59,130,246,.42),0 0 28px rgba(59,130,246,.55)}60%{filter:hue-rotate(235deg) saturate(1.75) brightness(1.08);transform:scale(1.06);box-shadow:0 18px 42px rgba(168,85,247,.42),0 0 28px rgba(168,85,247,.55)}80%{filter:hue-rotate(310deg) saturate(1.85) brightness(1.08);transform:scale(1);box-shadow:0 18px 42px rgba(225,29,72,.42),0 0 28px rgba(225,29,72,.55)}100%{filter:hue-rotate(360deg) saturate(1.15) brightness(1.05);transform:scale(1);box-shadow:0 18px 42px rgba(201,153,0,.36),0 0 22px rgba(255,204,0,.34)}}.phone-chip,.mobile-call{animation:callPulse 4s infinite!important;will-change:filter,transform,box-shadow}.phone-chip:hover,.mobile-call:hover{animation-duration:2s!important}.directions-bubble{position:fixed;right:20px;bottom:95px;max-width:300px;background:#fff;border:3px solid #e11d48;border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:9999;font-size:14px}.directions-bubble strong{color:#e11d48}.directions-bubble .close{float:right;cursor:pointer;font-weight:bold}@media(max-width:768px){.directions-bubble{right:10px;left:10px;bottom:90px;max-width:none}}</style><link href="assets/modern-2026-v2.css?v=4-mot-corners" rel="stylesheet"/>
+<!-- Christmas homepage styling -->
+<style>
+.holiday-lights{position:absolute;inset:0 0 auto;display:flex;z-index:6;pointer-events:none;height:56px;}
+.holiday-swag{height:30px;flex:1;position:relative;border-bottom:2px solid #554337;border-radius:0 0 50% 50%;color:#ffcd84;}
+.holiday-swag i{width:7px;height:12px;position:absolute;background:currentColor;border-radius:35% 35% 60% 60%;box-shadow:0 0 7px 2px currentColor,0 0 18px 4px #ffa85940;}
+.holiday-swag i::before{content:"";position:absolute;left:1px;top:-4px;width:5px;height:5px;border-radius:1px;background:#53423a;}
+.holiday-swag i:nth-child(1){left:9%;top:13px;transform:rotate(22deg)}
+.holiday-swag i:nth-child(2){left:27%;top:24px;color:#ff7a65;transform:rotate(10deg)}
+.holiday-swag i:nth-child(3){left:49%;top:28px;color:#fff2c7}
+.holiday-swag i:nth-child(4){left:71%;top:24px;color:#b4e7c5;transform:rotate(-10deg)}
+.holiday-swag i:nth-child(5){left:89%;top:13px;transform:rotate(-22deg)}
+.holiday-snow{position:absolute;inset:0;z-index:2;pointer-events:none;mask-image:linear-gradient(90deg,transparent 52%,black 75%);}
+.holiday-snow i{position:absolute;border-radius:50%;background:#fff9ee;box-shadow:0 0 7px 2px #fff4dc36;}
+.hero .hero-visual .top-actions.hero-top-actions{top:59px!important;}
+.holiday-greeting{display:flex;align-items:center;justify-content:center;gap:27px;text-align:center;padding:17px 15px 18px;background:radial-gradient(ellipse at 50% 0%,#8e2533 0%,#661824 60%,#54131e 100%);color:#fff0e0;border-top:1px solid #c77e58;border-bottom:1px solid #c77e58;font-family:Inter,Arial,sans-serif;}
+.holiday-greeting strong{display:block;color:#fff2e0;font-size:clamp(1rem,2.1vw,1.32rem);font-weight:750;}
+.holiday-greeting div span{display:block;margin-top:4px;font-size:.83rem;color:#fcdfd5;}
+.holiday-star{color:#ffce86;font-size:1.45rem;text-shadow:0 0 14px #fbbf7475;}
+@media(max-width:640px){
+.holiday-swag:nth-child(n+4){display:none}
+.holiday-swag i{width:5px;height:9px}
+.hero .hero-visual .top-actions.hero-top-actions{top:51px!important}
+.holiday-greeting{gap:10px}
+.holiday-greeting div span{font-size:.76rem}
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .hero .hero-visual .hero-copy { padding-top: 147px !important; }
+}
+</style>
+</head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-T733NMXZ" style="display:none;visibility:hidden" width="0"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div class="page"><div class="sheet"><header class="topbar premium-topbar"><a class="brand premium-brand" href="index.html"><img alt="AG Auto-Tech Tadley logo" class="brand-logo" src="assets/logo-ag-round-small.png"/><span class="brand-text"><span class="brand-name">AG AUTO-TECH TADLEY</span><span class="brand-tagline">Specialist Vehicle Services</span></span></a></header><section class="hero"><div class="hero-visual"><img alt="AG Auto Tech Tadley workshop" src="main.jpg"/><div class="top-actions hero-top-actions"><div class="mini-chip">Tadley • Reading • Basingstoke • Bramley</div><a class="mini-chip phone-chip" href="tel:07920778706">Call <strong>07920 778706</strong></a></div>
+<div class="page"><div class="sheet"><header class="topbar premium-topbar"><a class="brand premium-brand" href="index.html"><img alt="AG Auto-Tech Tadley logo" class="brand-logo" src="assets/logo-ag-round-small.png"/><span class="brand-text"><span class="brand-name">AG AUTO-TECH TADLEY</span><span class="brand-tagline">Specialist Vehicle Services</span></span></a></header><section class="hero"><div class="hero-visual"><img alt="AG Auto Tech Tadley workshop" src="main.jpg"/>
+<div class="holiday-lights" aria-hidden="true">
+  <span class="holiday-swag"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="holiday-swag"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="holiday-swag"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="holiday-swag"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="holiday-swag"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="holiday-swag"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="holiday-swag"><i></i><i></i><i></i><i></i><i></i></span>
+</div>
+<div class="holiday-snow" aria-hidden="true">
+  <i style="left:71.0%;top:86.9%;width:4.3px;height:4.3px;opacity:0.36"></i>
+  <i style="left:93.2%;top:62.5%;width:1.4px;height:1.4px;opacity:0.73"></i>
+  <i style="left:65.5%;top:34.7%;width:2.8px;height:2.8px;opacity:0.54"></i>
+  <i style="left:59.6%;top:66.7%;width:4.3px;height:4.3px;opacity:0.51"></i>
+  <i style="left:89.8%;top:61.5%;width:4.3px;height:4.3px;opacity:0.34"></i>
+  <i style="left:70.1%;top:48.4%;width:1.6px;height:1.6px;opacity:0.74"></i>
+  <i style="left:82.6%;top:17.3%;width:3.4px;height:3.4px;opacity:0.46"></i>
+  <i style="left:62.5%;top:22.5%;width:2.9px;height:2.9px;opacity:0.29"></i>
+  <i style="left:79.3%;top:52.3%;width:1.7px;height:1.7px;opacity:0.69"></i>
+  <i style="left:55.8%;top:23.5%;width:4.2px;height:4.2px;opacity:0.36"></i>
+  <i style="left:73.1%;top:56.0%;width:2.8px;height:2.8px;opacity:0.50"></i>
+  <i style="left:76.7%;top:49.6%;width:1.4px;height:1.4px;opacity:0.66"></i>
+  <i style="left:66.7%;top:13.0%;width:2.7px;height:2.7px;opacity:0.66"></i>
+  <i style="left:82.3%;top:47.4%;width:3.0px;height:3.0px;opacity:0.36"></i>
+  <i style="left:81.8%;top:38.4%;width:1.4px;height:1.4px;opacity:0.32"></i>
+  <i style="left:58.2%;top:66.5%;width:4.5px;height:4.5px;opacity:0.63"></i>
+  <i style="left:63.9%;top:21.4%;width:4.7px;height:4.7px;opacity:0.44"></i>
+  <i style="left:61.5%;top:57.0%;width:3.5px;height:3.5px;opacity:0.52"></i>
+  <i style="left:74.3%;top:34.5%;width:3.0px;height:3.0px;opacity:0.48"></i>
+  <i style="left:84.7%;top:46.7%;width:2.5px;height:2.5px;opacity:0.74"></i>
+  <i style="left:59.0%;top:72.5%;width:2.7px;height:2.7px;opacity:0.65"></i>
+  <i style="left:85.9%;top:56.6%;width:3.5px;height:3.5px;opacity:0.36"></i>
+  <i style="left:54.7%;top:71.7%;width:2.2px;height:2.2px;opacity:0.31"></i>
+  <i style="left:90.5%;top:58.6%;width:1.3px;height:1.3px;opacity:0.51"></i>
+  <i style="left:61.4%;top:81.7%;width:2.2px;height:2.2px;opacity:0.72"></i>
+  <i style="left:81.6%;top:15.6%;width:2.7px;height:2.7px;opacity:0.73"></i>
+  <i style="left:85.5%;top:22.0%;width:2.6px;height:2.6px;opacity:0.39"></i>
+  <i style="left:58.2%;top:58.9%;width:3.8px;height:3.8px;opacity:0.36"></i>
+  <i style="left:78.8%;top:81.3%;width:4.5px;height:4.5px;opacity:0.34"></i>
+  <i style="left:57.4%;top:85.6%;width:2.4px;height:2.4px;opacity:0.33"></i>
+  <i style="left:89.9%;top:31.2%;width:3.9px;height:3.9px;opacity:0.60"></i>
+  <i style="left:67.2%;top:47.7%;width:2.3px;height:2.3px;opacity:0.65"></i>
+  <i style="left:66.8%;top:32.0%;width:4.4px;height:4.4px;opacity:0.39"></i>
+  <i style="left:73.6%;top:52.3%;width:1.2px;height:1.2px;opacity:0.39"></i>
+  <i style="left:87.5%;top:91.4%;width:2.5px;height:2.5px;opacity:0.49"></i>
+  <i style="left:56.6%;top:50.0%;width:2.5px;height:2.5px;opacity:0.50"></i>
+  <i style="left:67.4%;top:35.4%;width:4.6px;height:4.6px;opacity:0.64"></i>
+  <i style="left:70.2%;top:14.9%;width:1.4px;height:1.4px;opacity:0.30"></i>
+  <i style="left:59.9%;top:57.9%;width:3.1px;height:3.1px;opacity:0.31"></i>
+  <i style="left:93.5%;top:65.3%;width:3.8px;height:3.8px;opacity:0.70"></i>
+  <i style="left:68.1%;top:84.8%;width:4.8px;height:4.8px;opacity:0.70"></i>
+  <i style="left:56.1%;top:80.5%;width:4.8px;height:4.8px;opacity:0.30"></i>
+  <i style="left:92.9%;top:77.5%;width:1.3px;height:1.3px;opacity:0.60"></i>
+  <i style="left:88.2%;top:71.9%;width:1.4px;height:1.4px;opacity:0.73"></i>
+  <i style="left:57.3%;top:16.1%;width:4.7px;height:4.7px;opacity:0.49"></i>
+  <i style="left:62.0%;top:42.2%;width:3.5px;height:3.5px;opacity:0.38"></i>
+  <i style="left:95.2%;top:65.8%;width:2.6px;height:2.6px;opacity:0.43"></i>
+  <i style="left:59.2%;top:91.8%;width:2.3px;height:2.3px;opacity:0.72"></i>
+  <i style="left:78.3%;top:54.1%;width:1.8px;height:1.8px;opacity:0.50"></i>
+  <i style="left:58.4%;top:46.6%;width:3.5px;height:3.5px;opacity:0.71"></i>
+  <i style="left:63.9%;top:24.3%;width:4.1px;height:4.1px;opacity:0.32"></i>
+  <i style="left:62.8%;top:49.2%;width:2.8px;height:2.8px;opacity:0.75"></i>
+  <i style="left:56.9%;top:82.2%;width:2.9px;height:2.9px;opacity:0.32"></i>
+  <i style="left:64.7%;top:85.3%;width:1.9px;height:1.9px;opacity:0.46"></i>
+  <i style="left:55.8%;top:49.9%;width:3.8px;height:3.8px;opacity:0.62"></i>
+  <i style="left:69.3%;top:44.8%;width:4.3px;height:4.3px;opacity:0.69"></i>
+</div>
+<div class="top-actions hero-top-actions"><div class="mini-chip">Tadley • Reading • Basingstoke • Bramley</div><a class="mini-chip phone-chip" href="tel:07920778706">Call <strong>07920 778706</strong></a></div>
 <div class="hero-copy"><div class="kicker mot-hero-kicker"><img alt="Official MOT three triangles symbol" class="mot-official-logo" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/MOT_Test_-_Logo.svg"/><span>DVSA Authorised MOT Testing Station · Specialist Vehicle Services</span></div><h1 class="hero-title">MOT Testing Station &amp; Specialist Garage in Tadley</h1><p class="hero-subtitle">DVSA authorised MOT testing carried out on-site in Tadley, alongside servicing, diagnostics, DPF cleaning, automatic gearbox services and specialist vehicle repairs for Tadley, Basingstoke, Reading and surrounding areas.</p><div class="hero-booking-widget clean-booking-widget">
 <div class="clean-booking-title">Book with AG Auto-Tech Tadley online:</div>
 <form action="https://bookmygarage.com/garage-detail/ag-autotech-tadley-ltdrg265fl/book/?ref=bookmygarage.com&amp;uv=1&amp;referrer=widget" class="clean-booking-form" id="heroBookingForm" method="get" onsubmit="return agOpenBookMyGarage(event);">
 <button class="clean-price-btn" onclick="return agOpenBookMyGarage(event);" type="submit"><a href="https://bookmygarage.com/garage-detail/ag-autotech-tadley-ltdrg265fl/book/?ref=bookmygarage.com&amp;uv=1&amp;referrer=widget" rel="noopener noreferrer" target="_blank">Get a quote now →</a></button>
 </form>
-</div><img class="hero-mot-corner-logo" src="assets/mot-approved-station-official.png" alt="Official MOT approved test station symbol" loading="eager"/></div></div></section><section class="section services-choice-section">
+</div><img class="hero-mot-corner-logo" src="assets/mot-approved-station-official.png" alt="Official MOT approved test station symbol" loading="eager"/></div></div></section>
+<aside class="holiday-greeting" aria-label="Christmas greeting">
+  <span class="holiday-star" aria-hidden="true">✦</span>
+  <div>
+    <strong>Merry Christmas from AG Auto-Tech Tadley</strong>
+    <span>Thank you for trusting us with your vehicles this year.</span>
+  </div>
+  <span class="holiday-star" aria-hidden="true">✦</span>
+</aside>
+<section class="section services-choice-section">
 <div class="ag-service-head-row ag-service-head-row-clean">
 <div class="hero-proof-cards">
 <a aria-label="View AG Auto-Tech Google reviews" class="ag-mini-proof-card ag-google-card" href="https://www.google.com/maps/search/?api=1&amp;query=AG%20Auto-Tech%20Tadley%20Unit%205e%20The%20Stables%20Ash%20Park%20Business%20Centre%20Tadley%20RG26%205FL" rel="noopener noreferrer" target="_blank">
