@@ -165,3 +165,41 @@
   font-size: .81rem;
   font-weight: 500;
 }
+
+.mot-reminder-shortcut {
+  align-self: center;
+  padding: 0 10px 15px;
+  color: #0b5e3b;
+  font-size: .88rem;
+  font-weight: 700;
+  text-underline-offset: .18em;
+}
+#mot-reminder {
+  scroll-margin-top: 18px;
+}
+.mot-reminder-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mot-reminder-date {
+  display: grid;
+  gap: 5px;
+  color: #171e27;
+  font-weight: 700;
+}
+.mot-reminder-date input {
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid #9da9b5;
+  border-radius: 7px;
+  background: #fff;
+  color: #171e27;
+  font: inherit;
+}
+#mot-reminder-feedback:not(:empty) {
+  margin-top: 12px;
+  color: #0b5e3b;
+  font-weight: 700;
+}
