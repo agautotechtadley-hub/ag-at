@@ -1,0 +1,97 @@
+.service-card-with-quote {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #e2e6eb;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(13,20,28,.055);
+}
+.service-card-with-quote .service-card {
+  flex: 1;
+  border: 0 !important;
+  border-radius: 12px 12px 0 0 !important;
+  box-shadow: none !important;
+}
+.service-card-with-quote .service-card:hover {
+  transform: none !important;
+}
+.service-card-with-quote .service-card:focus-visible,
+.service-quote:focus-visible,
+.booking-help summary:focus-visible {
+  outline: 2px solid #0b5e3b;
+  outline-offset: 2px;
+}
+.service-quote {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 23px 18px;
+  padding: 8px 12px;
+  border: 1px solid #c5e2d3;
+  border-radius: 7px;
+  background: #edf8f2;
+  color: #0b5e3b;
+  font-size: .86rem;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+}
+.service-quote:hover {
+  background: #dff2e8;
+  text-decoration: underline;
+}
+.booking-help {
+  padding: clamp(26px, 4vw, 55px);
+  border-top: 1px solid #e2e6eb;
+  background: #f5f7f9;
+  color: #171e27;
+}
+.booking-help h2 {
+  margin: 0 0 18px;
+  color: #171e27;
+  font: 700 clamp(1.55rem, 3vw, 2.2rem)/1.2 Oswald, Arial, sans-serif;
+}
+.visit-steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-left: 1.4rem;
+  margin: 0;
+}
+.visit-steps li {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  line-height: 1.55;
+}
+.visit-steps li::marker {
+  color: #ad1725;
+  font-weight: 700;
+}
+.visit-steps strong {
+  display: block;
+}
+.booking-help details {
+  max-width: 770px;
+  margin-top: 9px;
+  padding: 0 15px;
+  border: 1px solid #e2e6eb;
+  border-radius: 8px;
+  background: #fff;
+}
+.booking-help summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+.booking-help details p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+@media (max-width: 680px) {
+  .visit-steps ol { grid-template-columns: 1fr; }
+}
