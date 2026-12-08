@@ -67,3 +67,32 @@
 }
 @media(max-width:960px){.holiday-greeting::before,.holiday-greeting::after{display:block;opacity:.68;background-size:auto,auto,auto 74%}}
 @media(max-width:600px){.holiday-greeting::before,.holiday-greeting::after{opacity:.38;background-size:auto,auto,auto 47%}.holiday-greeting div span{font-size:.68rem}}
+
+/* Repeat the homepage greenery on every service tile. */
+.service-grid .service-card-image::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(32%, 128px);
+  height: 62px;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 92% 18%, #fff1c0 0 2px, #f9ba6299 3px, transparent 9px),
+    radial-gradient(circle at 74% 35%, #ffdf90 0 2px, #f9ba6288 3px, transparent 9px),
+    radial-gradient(circle at 92% 56%, #fff2c5 0 2px, #f9ba6299 3px, transparent 8px),
+    url(christmas-greenery.png) no-repeat right top / 180px auto;
+  filter: drop-shadow(0 2px 3px #14241d99);
+  pointer-events: none;
+}
+.service-grid .service-card-image::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #65212b, #bc8147 35%, #f2d39a 55%, #954b35);
+  pointer-events: none;
+}
+.service-grid .service-card-badge {
+  z-index: 2;
+}
