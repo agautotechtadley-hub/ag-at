@@ -1,6 +1,10 @@
 const motReminder = document.getElementById('mot-reminder-form');
 const motExpiry = document.getElementById('mot-expiry');
 const motFeedback = document.getElementById('mot-reminder-feedback');
+const motResult = document.getElementById('mot-countdown-result');
+const motProgress = document.getElementById('mot-countdown-progress');
+const motSubmit = document.getElementById('mot-reminder-submit');
+const expiryStorageKey = 'ag-auto-tech-mot-expiry';
 const dayInMs = 24 * 60 * 60 * 1000;
 
 const calendarDay = (date) => date.toISOString().slice(0, 10).replace(/-/g, '');
@@ -10,8 +14,51 @@ const localToday = () => {
 };
 const friendlyDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
-motExpiry.min = localToday().toISOString().slice(0, 10);
+function updateCountdown() {
+  const expiry = motExpiry.valueAsDate;
+  motSubmit.disabled = !expiry || expiry < localToday();
+  motProgress.hidden = true;
+  motResult.replaceChildren();
+  if (!expiry) return;
+
+  const days = (expiry.getTime() - localToday().getTime()) / dayInMs;
+  const amount = document.createElement('strong');
+  amount.textContent = Math.abs(days);
+  const dayLabel = Math.abs(days) === 1 ? 'day' : 'days';
+  if (days < 0) {
+    motResult.append(amount, `${dayLabel} since your MOT expired`);
+    return;
+  }
+  if (days === 0) {
+    motResult.textContent = 'Your MOT expires today';
+  } else {
+    motResult.append(amount, `${dayLabel} until your MOT expires`);
+  }
+  motProgress.value = Math.min(days, motProgress.max);
+  motProgress.hidden = false;
+}
+
+try {
+  motExpiry.value = localStorage.getItem(expiryStorageKey) || '';
+} catch {
+  // The countdown also works when browser storage is unavailable.
+}
+
+document.getElementById('mot-countdown-date').hidden = false;
 motReminder.hidden = false;
+updateCountdown();
+window.addEventListener('focus', updateCountdown);
+
+motExpiry.addEventListener('input', () => {
+  motFeedback.textContent = '';
+  updateCountdown();
+  try {
+    if (motExpiry.value) localStorage.setItem(expiryStorageKey, motExpiry.value);
+    else localStorage.removeItem(expiryStorageKey);
+  } catch {
+    // Keep the current date in the field even if it cannot be saved.
+  }
+});
 
 motReminder.addEventListener('submit', (event) => {
   event.preventDefault();

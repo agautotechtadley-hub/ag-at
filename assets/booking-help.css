@@ -166,40 +166,99 @@
   font-weight: 500;
 }
 
-.mot-reminder-shortcut {
-  align-self: center;
-  padding: 0 10px 15px;
-  color: #0b5e3b;
-  font-size: .88rem;
-  font-weight: 700;
-  text-underline-offset: .18em;
-}
-#mot-reminder {
+.service-copy .mot-countdown {
+  margin: 20px 0 12px;
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 16px;
+  background: #15191e;
+  color: #f4f6f8;
   scroll-margin-top: 18px;
 }
-.mot-reminder-controls {
-  display: flex;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 10px;
+.mot-countdown [hidden] { display: none !important; }
+.service-copy .mot-countdown h2 {
+  margin: 0 0 14px;
+  color: #f4f6f8;
+  font-size: 1.35rem;
+  line-height: 1.2;
 }
-.mot-reminder-date {
-  display: grid;
-  gap: 5px;
-  color: #171e27;
+.mot-countdown label {
+  display: block;
+  margin-bottom: 5px;
   font-weight: 700;
 }
-.mot-reminder-date input {
+.mot-countdown input {
+  width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 7px 10px;
-  border: 1px solid #9da9b5;
-  border-radius: 7px;
-  background: #fff;
-  color: #171e27;
+  border: 1px solid #737b86;
+  border-radius: 8px;
+  background: #242930;
+  color: #f4f6f8;
+  color-scheme: dark;
   font: inherit;
 }
-#mot-reminder-feedback:not(:empty) {
-  margin-top: 12px;
-  color: #0b5e3b;
+.mot-countdown output {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
   font-weight: 700;
 }
+.mot-countdown output strong {
+  display: block;
+  color: #ffcd18;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.mot-countdown progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: 12px;
+  accent-color: #ffcd18;
+  color-scheme: dark;
+}
+.mot-countdown-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+  padding-top: 14px;
+  border-top: 1px solid #444b55;
+}
+.mot-countdown-prices dt { color: #d4d9df; }
+.mot-countdown-prices dd { margin: 3px 0 0; font-size: 1.45rem; font-weight: 800; }
+.mot-countdown-prices div:last-child dd { color: #ffcd18; }
+.mot-countdown-book {
+  display: grid;
+  min-height: 48px;
+  padding: 8px;
+  place-items: center;
+  border-radius: 9px;
+  background: #ffcd18;
+  color: #15191e;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.mot-countdown-book:hover { background: #ffdb56; }
+.mot-countdown :is(a, button, input):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.mot-countdown form { margin-top: 8px; text-align: center; }
+.mot-countdown button {
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: #f4f6f8;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.mot-countdown button:disabled { color: #aeb6c2; cursor: default; }
+.service-copy .mot-countdown form p {
+  margin: 0;
+  color: #d4d9df;
+  font-size: .88rem;
+}
+.service-copy #mot-reminder-feedback:not(:empty) { margin-top: 8px; color: #ffdf73; }
