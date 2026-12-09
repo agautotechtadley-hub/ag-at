@@ -1,0 +1,8 @@
+name = "ag-auto-tech-mot-lookup"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+
+[[ratelimits]]
+name = "MOT_LOOKUP_LIMIT"
+namespace_id = "2170416"
+simple = { limit = 6, period = 60 }

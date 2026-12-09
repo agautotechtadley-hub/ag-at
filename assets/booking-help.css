@@ -262,3 +262,15 @@
   font-size: .88rem;
 }
 .service-copy #mot-reminder-feedback:not(:empty) { margin-top: 8px; color: #ffdf73; }
+
+.mot-countdown .mot-lookup { margin: 0 0 14px; text-align: left; }
+.mot-lookup-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.mot-lookup-controls input { flex: 1 1 10ch; width: auto; text-transform: uppercase; }
+.mot-countdown .mot-lookup button {
+  padding: 8px 12px;
+  border: 1px solid #aeb6c2;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.service-copy #mot-lookup-feedback:not(:empty) { margin-top: 7px; }
