@@ -1,0 +1,35 @@
+#find-tyres[hidden],
+.tyre-search-results[hidden],
+#tyre-search-status:empty {
+  display: none;
+}
+
+.tyre-search-results {
+  display: grid;
+  gap: .75rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.tyre-search-results li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--ag-line);
+  border-radius: .75rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.tyre-search-results h3,
+.tyre-search-results p {
+  margin: 0 0 .4rem;
+}
+
+.tyre-search-price {
+  font-weight: 750;
+}
