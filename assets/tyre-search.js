@@ -9,7 +9,8 @@ const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP
 
 // Configure an HTTPS endpoint on the quote form once the Bond service is ready.
 // It returns matching offers as { offers: [{ ref, brand, model, specification,
-// retailUnitPence, availableQuantity }] }. Only retail prices reach the browser.
+// fullyFittedUnitPence, availableQuantity }] }. The server includes fitting,
+// balancing and old tyre recycling in each retail price.
 const endpoint = form.dataset.quoteEndpoint;
 let activeSearch;
 
@@ -24,9 +25,9 @@ function hasQuote(offer, quantity) {
     [offer.ref, offer.brand, offer.model, offer.specification].every(
       (value) => typeof value === 'string' && value.trim().length > 0
     ) &&
-    Number.isSafeInteger(offer.retailUnitPence * quantity) &&
-    Number.isSafeInteger(offer.retailUnitPence) &&
-    offer.retailUnitPence > 0 &&
+    Number.isSafeInteger(offer.fullyFittedUnitPence * quantity) &&
+    Number.isSafeInteger(offer.fullyFittedUnitPence) &&
+    offer.fullyFittedUnitPence > 0 &&
     Number.isSafeInteger(offer.availableQuantity) &&
     offer.availableQuantity >= quantity;
 }
@@ -34,8 +35,8 @@ function hasQuote(offer, quantity) {
 function addOffer(offer, quantity) {
   const item = template.content.cloneNode(true);
   const title = `${offer.brand} ${offer.model}`;
-  const unitPrice = money.format(offer.retailUnitPence / 100);
-  const total = money.format(offer.retailUnitPence * quantity / 100);
+  const unitPrice = money.format(offer.fullyFittedUnitPence / 100);
+  const total = money.format(offer.fullyFittedUnitPence * quantity / 100);
   item.querySelector('h3').textContent = title;
   item.querySelector('.tyre-search-spec').textContent = offer.specification;
   item.querySelector('.tyre-search-price').textContent = `${total} for ${quantity} (${unitPrice} each)`;
@@ -45,7 +46,7 @@ function addOffer(offer, quantity) {
     'Hi, could you confirm the price, availability and a fitting slot for these tyres?',
     `${quantity} × ${title} · ${offer.specification}`,
     `Ref: ${offer.ref}`,
-    `Website price: ${total}`,
+    `Website price: ${total} including fitting, balancing and old tyre recycling`,
     'Vehicle registration: '
   ].join('\n');
   link.href = `https://wa.me/447920778706?text=${encodeURIComponent(text)}`;
@@ -89,7 +90,7 @@ form.addEventListener('submit', async (event) => {
     if (request.signal.aborted) return;
 
     const available = offers.filter((offer) => hasQuote(offer, quantity));
-    available.sort((first, second) => first.retailUnitPence - second.retailUnitPence);
+    available.sort((first, second) => first.fullyFittedUnitPence - second.fullyFittedUnitPence);
     available.forEach((offer) => addOffer(offer, quantity));
     results.hidden = available.length === 0;
     status.textContent = available.length
