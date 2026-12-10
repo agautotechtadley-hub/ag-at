@@ -65,7 +65,7 @@ form.addEventListener('submit', async (event) => {
   clearResults();
 
   const size = sizeInput.value.trim().toUpperCase();
-  if (!/^\d{3}\s*\/\s*\d{2}\s*(?:Z?R)\s*\d{2}\s*\d{2,3}(?:\/\d{2,3})?\s*\(?[A-Z]\)?\s*(?:XL|C)?$/.test(size)) {
+  if (!/^\d{3}\s*\/\s*\d{2}\s*(?:Z?R)\s*\d{2}C?\s*\d{2,3}(?:\/\d{2,3})?\s*\(?[A-Z]\)?\s*(?:XL|C)?$/.test(size)) {
     status.textContent = 'Enter the tyre size, load index and speed rating, for example 225/45 R17 94W.';
     sizeInput.focus();
     return;
