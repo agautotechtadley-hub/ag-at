@@ -198,26 +198,6 @@
   color-scheme: dark;
   font: inherit;
 }
-.mot-countdown output {
-  display: block;
-  margin-top: 14px;
-  text-align: center;
-  font-weight: 700;
-}
-.mot-countdown output strong {
-  display: block;
-  color: #ffcd18;
-  font-size: 2rem;
-  line-height: 1.2;
-}
-.mot-countdown progress {
-  display: block;
-  width: 100%;
-  height: 12px;
-  margin-top: 12px;
-  accent-color: #ffcd18;
-  color-scheme: dark;
-}
 .mot-countdown-prices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -255,10 +235,8 @@
   text-underline-offset: .2em;
   cursor: pointer;
 }
-.mot-countdown button:disabled { color: #aeb6c2; cursor: default; }
 .service-copy .mot-countdown form p {
   margin: 0;
   color: #d4d9df;
   font-size: .88rem;
 }
-.service-copy #mot-reminder-feedback:not(:empty) { margin-top: 8px; color: #ffdf73; }
